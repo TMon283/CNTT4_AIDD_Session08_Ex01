@@ -27,28 +27,29 @@ Mỗi lượt agent nhắn một dòng. Cột 2 chép nguyên văn câu hỏi c�
 | 11 | Trình bày lại phần 1 (ô tìm q, bảng ví dụ dang nhap → #1, #5; dat → #4, #6; q= → cả 6). Hỏi: "Điều gì sai hoặc còn thiếu?" | Trình bày lại | "đủ rồi" | Đồng ý đề xuất |
 | 12 | Trình bày lại phần 2 (bộ lọc, kết hợp, lỗi 400; đề xuất assignee_id không có trong nhóm trả []). Hỏi: "Điều gì sai hoặc còn thiếu?" | Trình bày lại | "đã đủ" | Đồng ý đề xuất |
 | 13 | Trình bày lại phần 3 (phản hồi, phần cũ, ngoài phạm vi). Hỏi: "Điều gì sai hoặc còn thiếu?" | Trình bày lại | "đã đủ" | Đồng ý đề xuất |
+| 14 | Báo đã ghi spec vào docs/specs/task-search-filter.md (22 tiêu chí), dừng, chưa lập plan; mời duyệt | Khác | "commit spec và plan rồi làm tiếp" | Mình quyết (Minh duyệt spec, nhờ commit và làm tiếp) |
 
 ## 2. Quyết định đã chốt
 
 Mỗi quyết định một gạch đầu dòng, ghi kèm nguồn trong ngoặc (lời chị Linh, lời Hà, mình quyết, đề xuất của agent mình đồng ý). Ít nhất 5 quyết định.
 
-- Chỉ tìm trong tên việc, gõ một phần là ra; tìm theo tên người phụ trách để lần sau (lời chị Linh, lời Hà).
-- Ô tìm không phân biệt hoa thường, không cần dấu, bỏ khoảng trắng hai đầu và gộp khoảng trắng giữa (lời Hà).
-- Ba bộ lọc: người phụ trách theo số thành viên, done như hiện có, hạn từ ngày đến ngày (lời Hà).
-- Nhiều bộ lọc cùng lúc thì việc phải thỏa hết (lời Hà).
-- Lọc theo hạn thì việc chưa đặt hạn không khớp (lời chị Linh).
-- Ô tìm rỗng thì như chưa tìm; không có kết quả thì trả [] (lời Hà).
-- Tham số lạ hoặc giá trị sai trả 400 INVALID_QUERY (lời Hà; mã có sẵn).
-- Phản hồi giữ dạng hiện nay, thứ tự theo số việc, chưa sắp xếp hay chia trang (lời Hà, lời chị Linh).
+- Chỉ tìm trong tên việc, gõ một phần là ra; tìm theo tên người phụ trách để lần sau (mình quyết, khớp lời chị Linh và lời Hà).
+- Ô tìm không phân biệt hoa thường, không cần dấu, bỏ khoảng trắng hai đầu và gộp khoảng trắng giữa (mình quyết, khớp lời Hà).
+- Ba bộ lọc: người phụ trách theo số thành viên, done như hiện có, hạn từ ngày đến ngày (mình quyết, khớp lời Hà).
+- Nhiều bộ lọc cùng lúc thì việc phải thỏa hết (mình quyết, khớp lời Hà).
+- Lọc theo hạn thì việc chưa đặt hạn không khớp (mình quyết, khớp lời chị Linh).
+- Ô tìm rỗng thì như chưa tìm; không có kết quả thì trả [] (mình quyết, khớp lời Hà).
+- Tham số lạ hoặc giá trị sai trả 400 INVALID_QUERY (mình quyết, khớp lời Hà; mã có sẵn).
+- Phản hồi giữ dạng hiện nay, thứ tự theo số việc, chưa sắp xếp hay chia trang (mình quyết, khớp lời Hà và lời chị Linh).
 - Cách 1: thêm q, assignee_id, due_from, due_to vào GET /tasks (đề xuất của agent mình đồng ý).
 - assignee_id hợp lệ nhưng không có thành viên đó thì trả [] (đề xuất của agent mình đồng ý).
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: docs/specs/task-search-filter.md
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): Kết quả: 7/7 mục đạt. (22 tiêu chí, đủ 7 loại trường hợp biên)
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): chỉ đổi trạng thái "chờ duyệt" thành "đã duyệt" sau khi Minh nhắn "commit spec và plan rồi làm tiếp". Trước đó agent đã đếm lại 22 kết quả mong đợi trên data/tasks.json bằng một lệnh node -e mô phỏng cách lọc, khớp hết.
+- `node check.mjs spec <tệp spec>` sau khi sửa: Kết quả: 7/7 mục đạt.
 
 ## 4. Lập plan
 
