@@ -53,13 +53,13 @@ Mỗi quyết định một gạch đầu dòng, ghi kèm nguồn trong ngoặc 
 
 ## 4. Lập plan
 
-- Tên tệp plan: ...
-- `node check.mjs plan <tệp plan>`: ...
-- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): ...
+- Tên tệp plan: docs/plans/task-search-filter.md
+- `node check.mjs plan <tệp plan>`: Kết quả: 7/7 mục đạt. (6 task, 20/20 tiêu chí có lệnh try-request được phủ)
+- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): plan lập trong cùng hội thoại với brainstorm (không mở hội thoại mới), theo lời giao plan.txt. Mỗi tham số một task (q, assignee_id, due_from/due_to), tham số lạ và kết hợp ở Task 5, docs/api.md và phần cũ ở Task 6; tạo src/utils/text.js ở Task 1 trước khi tasks.js dùng. Không có khối mã thân hàm, không có bước commit (thay bằng dừng để Nam đọc diff theo AGENTS.md). Không phải sửa gì sau khi đọc.
 
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
 |---|---|---|---|
-| Brainstorm | ... | ... | ... |
-| Plan | ... | ... | ... |
+| Brainstorm | 13 (9 câu chọn phương án, "cách 1", 3 câu xác nhận phần trình bày lại) | 0 | Không |
+| Plan | 1 ("commit spec và plan rồi làm tiếp") | 0 | Không |
